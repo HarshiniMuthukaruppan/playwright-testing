@@ -16,8 +16,6 @@ Test automation framework built with **Playwright (JavaScript)**, using the Page
 - Log in once and reuse the session
 - API tests
 - GitHub Actions pipeline
-- AI test generation and failure analysis
-- Flaky test detector with a dashboard
 
 ## Tech stack
 
