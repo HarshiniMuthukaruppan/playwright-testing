@@ -17,24 +17,28 @@ module.exports = defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
-    { name: 'setup', testMatch: /.*\.setup\.js/ },
-    {
-      name: 'chromium',
-      testIgnore: /api[\\/].*/,
-      dependencies: ['setup'],
-      use: {
-        ...devices['Desktop Chrome'],
-        baseURL: 'https://www.saucedemo.com',
-        storageState: 'playwright/.auth/user.json',
-      },
+  {
+    name: 'setup',
+    testMatch: /.*\.setup\.js/,
+    use: { baseURL: 'https://www.saucedemo.com' },
+  },
+  {
+    name: 'chromium',
+    testIgnore: /api[\\/].*/,
+    dependencies: ['setup'],
+    use: {
+      ...devices['Desktop Chrome'],
+      baseURL: 'https://www.saucedemo.com',
+      storageState: 'playwright/.auth/user.json',
     },
-    {
-      name: 'api',
-      testMatch: /api[\\/].*\.spec\.js/,
-      use: {
-        baseURL: 'https://jsonplaceholder.typicode.com',
-        extraHTTPHeaders: { Accept: 'application/json' },
-      },
+  },
+  {
+    name: 'api',
+    testMatch: /api[\\/].*\.spec\.js/,
+    use: {
+      baseURL: 'https://jsonplaceholder.typicode.com',
+      extraHTTPHeaders: { Accept: 'application/json' },
     },
-  ],
+  },
+],
 });
