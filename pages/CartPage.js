@@ -1,9 +1,8 @@
-class CartPage{
+class CartPage {
     constructor(page){
         this.page=page;
-        this.itemname=page.getByTestId('cart-item-name');
+        this.itemNames=page.getByTestId('inventory-item-name');
         this.checkoutButton=page.getByTestId('checkout');
-
     }
 
     async checkout(){
