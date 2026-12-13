@@ -37,6 +37,10 @@ class InventoryPage {
         const texts = await this.price.allTextContents();
         return texts.map((t) => Number(t.replace('$', '')));
     }
+
+    async openCart(){
+        await this.shoppingCart.click();
+    }
 }
 
 module.exports={InventoryPage};
