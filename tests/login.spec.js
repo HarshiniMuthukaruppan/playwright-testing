@@ -1,68 +1,43 @@
-const {test,expect} = require('@playwright/test');
-const {InventoryPage} = require('../pages/InventoryPage');
-const {LoginPage} = require('../pages/LoginPage');
+const {test,expect}=require('@playwright/test');
+const {LoginPage}=require('../pages/LoginPage');
+const {InventoryPage}=require('../pages/InventoryPage');
 
- let loginPage;
- let inventoryPage;
+// Login tests must start logged out
+test.use({ storageState: { cookies: [], origins: [] } });
 
+let loginPage;
+let inventoryPage;
 
-test.beforeEach(async ({ page }) => {
-    loginPage = new LoginPage(page);
-    inventoryPage = new InventoryPage(page);
-
+test.beforeEach(async ({page})=>{
+    loginPage=new LoginPage(page);
+    inventoryPage=new InventoryPage(page);
     await loginPage.goto();
 });
 
-
-test('Login with valid credentials @smoke', async ({page}) => {
-    
+test('TC01 Login with valid credentials',async ({page})=>{
     await loginPage.login('standard_user','secret_sauce');
+    await expect(page).toHaveURL(/inventory\.html/);
     await expect(inventoryPage.tittle).toHaveText('Products');
-
-    
-    
-});
-test.describe('Login with invalid credentials', () => {
-    const messages = 'Epic sadface: Username and password do not match any user in this service';
-test('Login with wrong username', async({page})=>{
-
-    await loginPage.login('wrong_username','secret_sauce');
-    await expect(loginPage.errorMessage).toHaveText(messages);
-    
-
 });
 
-test('Login with wrong password', async({page})=>{
-   
-    await loginPage.login('standard_user','wrong_password');
-    await expect(loginPage.errorMessage).toHaveText(messages);
-
-});
-
-});
-
-test('Login with Loged out user', async({page}) =>{
+test('TC02 Locked out user cannot log in',async ()=>{
     await loginPage.login('locked_out_user','secret_sauce');
-    await expect(loginPage.errorMessage).toHaveText('Epic sadface: Sorry, this user has been locked out.');
+    await expect(loginPage.error).toContainText('locked out');
 });
 
+const invalidLogins=[
+    { id:'TC03', user:'standard_user', pass:'wrong_password', error:'do not match' },
+    { id:'TC04', user:'wrong_username', pass:'secret_sauce', error:'do not match' },
+    { id:'TC05', user:'', pass:'secret_sauce', error:'Username is required' },
+    { id:'TC06', user:'standard_user', pass:'', error:'Password is required' },
+    { id:'TC08', user:'STANDARD_USER', pass:'secret_sauce', error:'do not match' },
+];
 
-test.describe('Login wit empty credentials', async()=>{
-
-    test('Login with empty username', async({page})=>{
-        await loginPage.login('','secret_sauce');
-        await expect(loginPage.errorMessage).toHaveText('Epic sadface: Username is required');  
-
-    });
-    test('Login with empty password', async({page})=>{
-        await loginPage.login('standard_user','');
-        await expect(loginPage.errorMessage).toHaveText('Epic sadface: Password is required');  
-
-    });
-
-
+test.describe('Login with invalid credentials',()=>{
+    for (const c of invalidLogins){
+        test(`${c.id} fails with: ${c.error}`,async ()=>{
+            await loginPage.login(c.user,c.pass);
+            await expect(loginPage.error).toContainText(c.error);
+        });
+    }
 });
-
-
-
-    
