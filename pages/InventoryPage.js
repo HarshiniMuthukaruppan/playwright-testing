@@ -41,7 +41,7 @@ class InventoryPage {
     async openCart(){
     await this.shoppingCart.click();
     await this.page.waitForURL(/cart\.html/);
-}
+    }
 }
 
 module.exports={InventoryPage};
